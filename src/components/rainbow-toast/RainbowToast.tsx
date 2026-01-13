@@ -18,7 +18,7 @@ import { useRainbowToasts, useRainbowToastsStore } from '@/components/rainbow-to
 import { Box } from '@/design-system/components/Box/Box';
 import { useColorMode } from '@/design-system/color/ColorMode';
 import { useForegroundColor } from '@/design-system/color/useForegroundColor';
-import { TransactionStatus } from '@/entities';
+import { TransactionStatus } from '@/entities/transactions';
 import { IS_ANDROID, IS_IOS, IS_TEST } from '@/env';
 import useAccountSettings from '@/hooks/useAccountSettings';
 import useDimensions from '@/hooks/useDimensions';

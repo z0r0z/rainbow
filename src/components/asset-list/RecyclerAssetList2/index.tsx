@@ -7,7 +7,7 @@ import { Box } from '@/design-system/components/Box/Box';
 import { Cover } from '@/design-system/components/Cover/Cover';
 import { Text } from '@/design-system/components/Text/Text';
 import { TextSize } from '@/design-system/typography/typeHierarchy';
-import { UniqueAsset } from '@/entities';
+import { UniqueAsset } from '@/entities/uniqueAssets';
 import { IS_ANDROID } from '@/env';
 import { useAccountAccentColor } from '@/hooks/useAccountAccentColor';
 import useAccountSettings from '@/hooks/useAccountSettings';

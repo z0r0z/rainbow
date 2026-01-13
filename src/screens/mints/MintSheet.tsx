@@ -13,7 +13,7 @@ import { Inset } from '@/design-system/components/Inset/Inset';
 import { Separator } from '@/design-system/components/Separator/Separator';
 import { Stack } from '@/design-system/components/Stack/Stack';
 import { Text } from '@/design-system/components/Text/Text';
-import { NewTransaction, TransactionStatus } from '@/entities';
+import { NewTransaction, TransactionStatus } from '@/entities/transactions';
 import { IS_ANDROID, IS_IOS } from '@/env';
 import { metadataPOSTClient } from '@/graphql';
 import { ReservoirCollection } from '@/graphql/__generated__/arcDev';

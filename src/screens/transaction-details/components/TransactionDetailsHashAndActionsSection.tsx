@@ -3,7 +3,7 @@ import ButtonPressAnimation from '@/components/animations/ButtonPressAnimation';
 import { SheetActionButton } from '@/components/sheet';
 import { Box } from '@/design-system/components/Box/Box';
 import { Stack } from '@/design-system/components/Stack/Stack';
-import { RainbowTransaction, TransactionStatus } from '@/entities';
+import { RainbowTransaction, TransactionStatus } from '@/entities/transactions';
 import * as i18n from '@/languages';
 import { Navigation } from '@/navigation';
 import Routes from '@/navigation/routesNames';

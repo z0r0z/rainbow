@@ -1,4 +1,4 @@
-import { EthereumAddress } from '.';
+import { EthereumAddress } from './wallet';
 
 export interface implementation {
   address: EthereumAddress;

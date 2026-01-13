@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from 'react';
 import { UniqueTokenCard } from '../../unique-token';
 import { Box, type BoxProps } from '@/design-system/components/Box/Box';
-import { UniqueAsset } from '@/entities';
+import type { UniqueAsset } from '@/entities/uniqueAssets';
 import useCollectible from '@/hooks/useCollectible';
 import { Navigation } from '@/navigation';
 import Routes from '@/navigation/routesNames';

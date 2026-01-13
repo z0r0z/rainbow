@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { Text } from '@/design-system/components/Text/Text';
 import { useForegroundColor } from '@/design-system/color/useForegroundColor';
-import { RainbowTransaction, TransactionStatus } from '@/entities';
+import { RainbowTransaction, TransactionStatus } from '@/entities/transactions';
 import { ThemeContextProps } from '@/theme';
 import * as i18n from '@/languages';
 import { ActivityTypeIcon } from './FastTransactionCoinRow';

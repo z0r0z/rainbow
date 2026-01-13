@@ -12,7 +12,7 @@ import { CoinRowHeight } from '../../coin-row';
 import AssetListHeader, { AssetListHeaderHeight } from '../AssetListHeader';
 import { firstCoinRowMarginTop, ViewTypes } from './ViewTypes';
 import LayoutItemAnimator from './LayoutItemAnimator';
-import { EthereumAddress } from '@/entities';
+import { EthereumAddress } from '@/entities/wallet';
 import useCoinListEdited from '@/hooks/useCoinListEdited';
 import usePrevious from '@/hooks/usePrevious';
 import useRefreshAccountData from '@/hooks/useRefreshAccountData';

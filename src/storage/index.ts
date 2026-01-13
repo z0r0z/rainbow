@@ -1,7 +1,8 @@
 import { MMKV } from 'react-native-mmkv';
 
 import { Account, Cards, Campaigns, Device, Review, WatchedWalletCohort } from '@/storage/schema';
-import { EthereumAddress, RainbowTransaction } from '@/entities';
+import { EthereumAddress } from '@/entities/wallet';
+import { RainbowTransaction } from '@/entities/transactions';
 import { SecureStorage } from '@coinbase/mobile-wallet-protocol-host';
 import { ChainId } from '@/state/backendNetworks/types';
 

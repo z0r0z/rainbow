@@ -43,7 +43,7 @@ import { globalColors } from '@/design-system/color/palettes';
 import { useColorMode } from '@/design-system/color/ColorMode';
 import { useForegroundColor, getColorForTheme } from '@/design-system/color/useForegroundColor';
 import { TextSegment, useSkiaText } from '@/design-system/components/SkiaText/useSkiaText';
-import { NativeCurrencyKey, NativeCurrencyKeys } from '@/entities';
+import { NativeCurrencyKeys, type NativeCurrencyKey } from '@/entities/nativeCurrencyTypes';
 import { IS_DEV, IS_IOS } from '@/env';
 import { areCandlesEqual, formatCandlestickPrice } from '@/features/charts/candlestick/utils';
 import { candlestickActions, fetchHistoricalCandles, useCandlestickStore } from '@/features/charts/stores/candlestickStore';

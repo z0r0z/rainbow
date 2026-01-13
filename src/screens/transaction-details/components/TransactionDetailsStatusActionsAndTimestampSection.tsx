@@ -3,7 +3,7 @@ import ContextMenuButton, { MenuConfig } from '@/components/native-context-menu/
 import { Box } from '@/design-system/components/Box/Box';
 import { Stack } from '@/design-system/components/Stack/Stack';
 import { Text } from '@/design-system/components/Text/Text';
-import { PendingTransaction, RainbowTransaction, TransactionStatus } from '@/entities';
+import { PendingTransaction, RainbowTransaction, TransactionStatus } from '@/entities/transactions';
 import * as i18n from '@/languages';
 import { formatTransactionDetailsDate } from '@/screens/transaction-details/helpers/formatTransactionDetailsDate';
 import { getIconColorAndGradientForTransactionStatus } from '@/screens/transaction-details/helpers/getIconColorAndGradientForTransactionStatus';
