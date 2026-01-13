@@ -4,7 +4,7 @@ import { Box } from '@/design-system/components/Box/Box';
 import { ColorModeProvider } from '@/design-system/color/ColorMode';
 import { Text, TextSize, TextWeight } from '@/design-system/components/Text/Text';
 import Skeleton, { FakeText } from '@/components/skeleton/Skeleton';
-import { useTheme } from '@/theme';
+import { useTheme } from '@/theme/ThemeContext';
 
 export const ORB_SIZE = 36;
 

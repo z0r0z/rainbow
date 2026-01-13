@@ -8,7 +8,7 @@ import { TextIcon } from '@/design-system/components/TextIcon/TextIcon';
 import { useForegroundColor } from '@/design-system/color/useForegroundColor';
 import { TextColor } from '@/design-system/color/palettes';
 import { TextSize } from '@/design-system/typography/typeHierarchy';
-import { useTheme } from '@/theme';
+import { useTheme } from '@/theme/ThemeContext';
 import { opacity } from '@/framework/ui/utils/opacity';
 
 export const ToolbarIcon = ({
