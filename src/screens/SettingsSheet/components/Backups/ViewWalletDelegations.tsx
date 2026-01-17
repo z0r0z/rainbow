@@ -124,13 +124,17 @@ const ViewWalletDelegations = () => {
   const handleRevokeDelegation = useCallback(
     (chainId: ChainId, revokeReason: RevokeReason) => {
       const delegation = delegations.find(d => d.chainId === chainId);
-      if (!delegation?.currentContract) return;
+      if (!delegation) return;
+
+      // Use currentContract for Rainbow delegations, revokeAddress for third-party delegations
+      const contractAddress = delegation.currentContract || delegation.revokeAddress;
+      if (!contractAddress) return;
 
       navigate(Routes.REVOKE_DELEGATION_PANEL, {
         delegationsToRevoke: [
           {
             chainId,
-            contractAddress: delegation.currentContract,
+            contractAddress,
           },
         ],
         revokeReason,
@@ -166,6 +170,9 @@ const ViewWalletDelegations = () => {
             setEnabled?.(false);
           },
         });
+      } else {
+        // No active delegations to revoke, just disable the preference
+        setEnabled?.(false);
       }
     } else {
       // Enabling smart wallet - set preference to enabled
@@ -178,7 +185,7 @@ const ViewWalletDelegations = () => {
     menuItems: [
       {
         actionKey: NetworkMenuAction.RevokeDelegation,
-        actionTitle: 'Revoke Delegation',
+        actionTitle: 'Disable Account',
         icon: {
           iconType: 'SYSTEM',
           iconValue: 'xmark.circle',
@@ -192,15 +199,16 @@ const ViewWalletDelegations = () => {
     menuItems: [
       {
         actionKey: NetworkMenuAction.RevokeDelegation,
-        actionTitle: 'Revoke Delegation',
+        actionTitle: 'Disable Account',
         icon: {
           iconType: 'SYSTEM',
           iconValue: 'xmark.circle',
         },
       },
       {
+        // TODO: Add correct explorer label
         actionKey: NetworkMenuAction.ViewOnExplorer,
-        actionTitle: 'View on Block Explorer',
+        actionTitle: 'View on Explorer',
         icon: {
           iconType: 'SYSTEM',
           iconValue: 'arrow.up.forward.square',
@@ -390,83 +398,90 @@ const ViewWalletDelegations = () => {
           </>
         )}
 
-        {/* Inactive Networks Section */}
+        {/* Other Smart Accounts Section */}
         {inactiveNetworks.length > 0 && (
-          <Box>
-            <Stack space="20px">
-              {/* Section Header */}
-              <Box paddingHorizontal="10px">
-                <Text color="labelSecondary" size="15pt" weight="bold">
-                  Inactive Networks
-                </Text>
-              </Box>
+          <>
+            {/* Separator */}
+            <Box paddingHorizontal="8px">
+              <Separator color="separatorTertiary" thickness={1} />
+            </Box>
 
-              {/* Inactive Networks List */}
-              <Menu>
-                {inactiveNetworks.map((network, index) => {
-                  const NetworkContextMenuWrapper = ({ children }: { children: React.ReactNode }) => {
-                    return IS_IOS ? (
-                      <ContextMenuButton
-                        menuConfig={inactiveNetworkMenuConfig}
-                        onPressMenuItem={e => onPressNetworkMenuItem({ ...e, chainId: network.chainId })}
-                      >
-                        {children}
-                      </ContextMenuButton>
-                    ) : (
-                      <ContextCircleButton
-                        options={inactiveNetworkMenuConfig.menuItems.map(item => item.actionTitle)}
-                        onPressActionSheet={(buttonIndex: number) => {
-                          const actionKey = inactiveNetworkMenuConfig.menuItems[buttonIndex].actionKey;
-                          onPressNetworkMenuItem({ nativeEvent: { actionKey }, chainId: network.chainId });
-                        }}
-                      >
-                        {children}
-                      </ContextCircleButton>
+            <Box>
+              <Stack space="20px">
+                {/* Section Header */}
+                <Box paddingHorizontal="10px">
+                  <Text color="labelSecondary" size="15pt" weight="bold">
+                    Other Smart Accounts
+                  </Text>
+                </Box>
+
+                {/* Other Smart Accounts List */}
+                <Menu>
+                  {inactiveNetworks.map((network, index) => {
+                    const NetworkContextMenuWrapper = ({ children }: { children: React.ReactNode }) => {
+                      return IS_IOS ? (
+                        <ContextMenuButton
+                          menuConfig={inactiveNetworkMenuConfig}
+                          onPressMenuItem={e => onPressNetworkMenuItem({ ...e, chainId: network.chainId })}
+                        >
+                          {children}
+                        </ContextMenuButton>
+                      ) : (
+                        <ContextCircleButton
+                          options={inactiveNetworkMenuConfig.menuItems.map(item => item.actionTitle)}
+                          onPressActionSheet={(buttonIndex: number) => {
+                            const actionKey = inactiveNetworkMenuConfig.menuItems[buttonIndex].actionKey;
+                            onPressNetworkMenuItem({ nativeEvent: { actionKey }, chainId: network.chainId });
+                          }}
+                        >
+                          {children}
+                        </ContextCircleButton>
+                      );
+                    };
+
+                    return (
+                      <React.Fragment key={network.chainId}>
+                        <NetworkContextMenuWrapper>
+                          <MenuItem
+                            size={60}
+                            disabled
+                            leftComponent={
+                              <Box width={{ custom: 28 }} height={{ custom: 28 }}>
+                                <ChainImage chainId={network.chainId} size={28} position="relative" />
+                              </Box>
+                            }
+                            titleComponent={<MenuItem.Title text={getChainName(network.chainId)} weight="bold" />}
+                            labelComponent={(() => {
+                              const contractAddress = network.currentContract || network.revokeAddress;
+                              if (contractAddress) {
+                                return (
+                                  <MenuItem.Label
+                                    text={`Delegated to ${network.currentContractName || `${contractAddress.slice(0, 6)}...${contractAddress.slice(-4)}`}`}
+                                  />
+                                );
+                              }
+                              // Fallback for third-party delegations where contract address isn't provided
+                              return <MenuItem.Label text="Delegated to another wallet" />;
+                            })()}
+                            rightComponent={
+                              <Text color="labelQuinary" size="17pt" weight="bold">
+                                􀍡
+                              </Text>
+                            }
+                          />
+                        </NetworkContextMenuWrapper>
+                        {index < inactiveNetworks.length - 1 && (
+                          <Box paddingHorizontal="16px">
+                            <Separator color="separatorTertiary" thickness={1} />
+                          </Box>
+                        )}
+                      </React.Fragment>
                     );
-                  };
-
-                  return (
-                    <React.Fragment key={network.chainId}>
-                      <NetworkContextMenuWrapper>
-                        <MenuItem
-                          size={60}
-                          disabled
-                          leftComponent={
-                            <Box width={{ custom: 28 }} height={{ custom: 28 }}>
-                              <ChainImage chainId={network.chainId} size={28} position="relative" />
-                            </Box>
-                          }
-                          titleComponent={<MenuItem.Title text={getChainName(network.chainId)} weight="bold" />}
-                          labelComponent={
-                            network.currentContract ? (
-                              <MenuItem.Label
-                                text={`Delegated to ${network.currentContract.slice(0, 6)}...${network.currentContract.slice(-4)}`}
-                              />
-                            ) : undefined
-                          }
-                          rightComponent={
-                            <Text color="labelQuinary" size="17pt" weight="bold">
-                              􀍡
-                            </Text>
-                          }
-                        />
-                      </NetworkContextMenuWrapper>
-                      {index < inactiveNetworks.length - 1 && (
-                        <Box paddingHorizontal="16px">
-                          <Separator color="separatorTertiary" thickness={1} />
-                        </Box>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </Menu>
-
-              {/* Separator */}
-              <Box paddingHorizontal="8px">
-                <Separator color="separatorTertiary" thickness={1} />
-              </Box>
-            </Stack>
-          </Box>
+                  })}
+                </Menu>
+              </Stack>
+            </Box>
+          </>
         )}
 
         {/* Separator */}
