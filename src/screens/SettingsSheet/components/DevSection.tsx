@@ -30,6 +30,7 @@ import { addDefaultNotificationGroupSettings } from '@/notifications/settings/in
 import { unsubscribeAllNotifications } from '@/notifications/settings/settings';
 import { getFCMToken } from '@/notifications/tokens';
 import { analyzeReactQueryStore, clearReactQueryCache } from '@/react-query/reactQueryUtils';
+import { resetCache as resetDelegationCache } from '@rainbow-me/delegation';
 import { useConnectedToAnvilStore } from '@/state/connectedToAnvil';
 import { nonceActions } from '@/state/nonces';
 import { pendingTransactionsActions } from '@/state/pendingTransactions';
@@ -276,6 +277,12 @@ const DevSection = () => {
               onPress={() => clearReactQueryCache()}
               size={52}
               titleComponent={<MenuItem.Title text={i18n.t(i18n.l.developer_settings.clear_react_query_cache)} />}
+            />
+            <MenuItem
+              leftComponent={<MenuItem.TextIcon icon="🗑️" isEmoji />}
+              onPress={() => resetDelegationCache({})}
+              size={52}
+              titleComponent={<MenuItem.Title text="Delegation Store Reset" />}
             />
             <MenuItem
               leftComponent={<MenuItem.TextIcon icon="💥" isEmoji />}
