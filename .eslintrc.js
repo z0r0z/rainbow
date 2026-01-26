@@ -148,7 +148,7 @@ module.exports = {
         'no-restricted-syntax': [
           'error',
           {
-            selector: 'ExportNamedDeclaration, ExportAllDeclaration, ExportDefaultDeclaration',
+            selector: 'ExportNamedDeclaration[source], ExportAllDeclaration[source]',
             message: 'Barrel files (index.ts) are not allowed. Export directly from source files instead of re-exporting.',
           },
         ],
