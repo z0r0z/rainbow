@@ -94,6 +94,8 @@ export interface RainbowConfig
   king_of_the_hill2_enabled: boolean;
   perps_enabled: boolean;
   polymarket_enabled: boolean;
+
+  delegation_enabled: boolean;
 }
 
 const Bips = {
@@ -226,6 +228,8 @@ export const DEFAULT_CONFIG = {
   perps_enabled: false,
   polymarket_enabled: false,
   dev_section_enabled: IS_DEV || false,
+
+  delegation_enabled: true,
 } as const satisfies Readonly<RainbowConfig>;
 
 type RemoteConfigKey = keyof typeof DEFAULT_CONFIG;
