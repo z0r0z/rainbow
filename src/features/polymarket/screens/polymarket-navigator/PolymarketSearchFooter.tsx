@@ -11,12 +11,14 @@ import { fontWithWidth } from '@/styles/buildTextStyles';
 import font from '@/styles/fonts';
 import { BlurView } from 'react-native-blur-view';
 import LinearGradient from 'react-native-linear-gradient';
-import { THICK_BORDER_WIDTH, THICKER_BORDER_WIDTH } from '@/__swaps__/screens/Swap/constants';
+import { THICKER_BORDER_WIDTH } from '@/__swaps__/screens/Swap/constants';
 import { time } from '@/utils/time';
 import { useDebouncedCallback } from 'use-debounce';
 import * as i18n from '@/languages';
 import { POLYMARKET_BACKGROUND_LIGHT } from '@/features/polymarket/constants';
 import { IS_IOS } from '@/env';
+
+import { THICK_BORDER_WIDTH } from '@/styles/constants';
 
 const SEARCH_BAR_HEIGHT = 52;
 

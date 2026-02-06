@@ -57,7 +57,6 @@ import { IS_IOS } from '@/env';
 import safeAreaInsetValues from '@/utils/safeAreaInsetValues';
 import { noop } from 'lodash';
 import { TapToDismiss } from '@/components/DappBrowser/control-panel/ControlPanel';
-import { THICK_BORDER_WIDTH } from '@/__swaps__/screens/Swap/constants';
 import { GestureHandlerButton } from '@/components/buttons/GestureHandlerButton';
 import { triggerHaptics } from 'react-native-turbo-haptics';
 import { AnimatedTextIcon } from '@/components/AnimatedComponents/AnimatedTextIcon';
@@ -67,6 +66,7 @@ import Routes from '@/navigation/routesNames';
 import { SEARCH_BAR_HEIGHT, SearchBar } from './components/SearchBar';
 import { KeyboardStickyView, KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { Chain } from 'viem/chains';
+import { THICK_BORDER_WIDTH } from '@/styles/constants';
 
 type RouteParams = RouteProp<RootStackParamList, 'NetworkSelector'>['params'];
 
