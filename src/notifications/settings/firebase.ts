@@ -1,11 +1,6 @@
 import { NOTIFICATIONS_API_KEY } from 'react-native-dotenv';
 import { logger, RainbowError } from '@/logger';
-import {
-  GlobalNotificationTopics,
-  GlobalNotificationTopicType,
-  NotificationSubscriptionWalletsType,
-  WalletNotificationSettings,
-} from '@/notifications/settings/types';
+import { GlobalNotificationTopics, NotificationSubscriptionWalletsType, WalletNotificationSettings } from '@/notifications/settings/types';
 import { getFCMToken, saveFCMToken } from '@/notifications/tokens';
 import { rainbowFetch } from '@/rainbow-fetch';
 
@@ -24,7 +19,7 @@ const updateNotificationSubscription = async ({
   wallets,
 }: {
   firebaseToken: string;
-  marketingTopics: GlobalNotificationTopicType[];
+  marketingTopics: string[];
   wallets: NotificationSubscriptionWalletsType[];
 }): Promise<NotificationsSubscriptionResponse> => {
   try {
@@ -72,7 +67,7 @@ const updateNotificationSubscriptionWithRetry = async ({
   wallets,
 }: {
   firebaseToken: string;
-  marketingTopics: GlobalNotificationTopicType[];
+  marketingTopics: string[];
   wallets: NotificationSubscriptionWalletsType[];
 }): Promise<boolean> => {
   const subscriptionResponse = await updateNotificationSubscription({ firebaseToken, marketingTopics, wallets });

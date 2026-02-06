@@ -22,7 +22,7 @@ import { checkIsValidAddressOrDomainFormat, isENSAddressFormat } from '@/helpers
 import { AddressAvatar } from '@/screens/change-wallet/components/AddressAvatar';
 import { fetchENSAvatar } from '@/hooks/useENSAvatar';
 import { useTokenLauncherContext } from '../context/TokenLauncherContext';
-import { Skeleton } from '@/screens/points/components/Skeleton';
+import { Skeleton } from '@/components/Skeleton';
 import { FlatList, ScrollView } from 'react-native-gesture-handler';
 import { useAirdropSuggestionsStore } from '../state/airdropSuggestionsStore';
 import { ImgixImage } from '@/components/images';
