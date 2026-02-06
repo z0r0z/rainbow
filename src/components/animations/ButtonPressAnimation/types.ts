@@ -1,4 +1,5 @@
-import { NativeSyntheticEvent, NativeTouchEvent, PressableProps, ViewProps } from 'react-native';
+import { HapticFeedbackTypes } from 'react-native-haptic-feedback';
+import { NativeSyntheticEvent, NativeTouchEvent, PressableProps, StyleProp, ViewProps, ViewStyle } from 'react-native';
 
 export type TransformOrigin = [number, number];
 export type Direction = 'bottom' | 'left' | 'right' | 'top';
@@ -13,4 +14,27 @@ export interface BaseButtonAnimationProps extends Pick<ViewProps, 'onLayout' | '
   onLongPress?: () => void;
   transformOrigin?: TransformOrigin | Direction;
   scaleTo?: number;
+}
+
+export interface ButtonProps extends BaseButtonAnimationProps {
+  children?: React.ReactNode;
+  compensateForTransformOrigin?: boolean;
+  enableHapticFeedback?: boolean;
+  hapticType?: HapticFeedbackTypes;
+  onLongPressEnded?: () => void;
+  onPressStart?: () => void;
+  pressOutDuration?: number;
+  shouldLongPressHoldPress?: boolean;
+  throttle?: boolean;
+  useLateHaptic?: boolean;
+  backgroundColor?: string;
+  borderRadius?: number;
+  contentContainerStyle?: StyleProp<ViewStyle>;
+  exclusive?: boolean;
+  isLongPress?: boolean;
+  overflowMargin?: number;
+  reanimatedButton?: boolean;
+  skipTopMargin?: boolean;
+  wrapperStyle?: StyleProp<ViewStyle>;
+  disallowInterruption?: boolean;
 }

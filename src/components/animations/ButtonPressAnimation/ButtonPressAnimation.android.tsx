@@ -1,47 +1,27 @@
 /* eslint-disable react/no-unused-prop-types */
 /* 👆 Had to disable this ESLint rule it was false positive on shared Props interface */
 import React, { forwardRef, PropsWithChildren, useCallback, useContext, useMemo } from 'react';
-import { processColor, requireNativeComponent, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-import { createNativeWrapper, NativeViewGestureHandlerGestureEvent, RawButtonProps } from 'react-native-gesture-handler';
+import { processColor, requireNativeComponent, StyleSheet, View } from 'react-native';
+import { createNativeWrapper, Gesture, GestureDetector, RawButtonProps } from 'react-native-gesture-handler';
 import { PureNativeButton } from 'react-native-gesture-handler/src/components/GestureButtons';
 import ReactNativeHapticFeedback, { HapticFeedbackTypes } from 'react-native-haptic-feedback';
 import Animated, {
   AnimatedProps,
   Easing,
   runOnJS,
-  useAnimatedGestureHandler,
   useAnimatedStyle,
   useDerivedValue,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { normalizeTransformOrigin } from './NativeButton';
 import { ScaleButtonContext } from './ScaleButtonZoomable';
-import { BaseButtonAnimationProps } from './types';
+import type { ButtonProps } from './types';
 import useLongPressEvents from '@/hooks/useLongPressEvents';
-
-interface BaseProps extends BaseButtonAnimationProps {
-  backgroundColor: string;
-  borderRadius: number;
-  contentContainerStyle: StyleProp<ViewStyle>;
-  exclusive?: boolean;
-  isLongPress?: boolean;
-  onLongPressEnded: () => void;
-  overflowMargin: number;
-  reanimatedButton?: boolean;
-  shouldLongPressHoldPress?: boolean;
-  skipTopMargin?: boolean;
-  wrapperStyle: StyleProp<ViewStyle>;
-  hapticType: HapticFeedbackTypes;
-  enableHapticFeedback: boolean;
-  disallowInterruption?: boolean;
-}
-
-type Props = PropsWithChildren<BaseProps>;
+import { normalizeTransformOrigin } from './NativeButton';
 
 const ZoomableRawButton = requireNativeComponent<
   Omit<
-    Props,
+    ButtonProps,
     'contentContainerStyle' | 'overflowMargin' | 'backgroundColor' | 'borderRadius' | 'onLongPressEnded' | 'wrapperStyle' | 'onLongPress'
   > &
     Pick<RawButtonProps, 'rippleColor'>
@@ -70,11 +50,11 @@ const ScaleButton = forwardRef(function ScaleButton(
     minLongPressDuration,
     onLongPress,
     onPress,
-    overflowMargin,
+    overflowMargin = OVERFLOW_MARGIN,
     scaleTo = 0.86,
     wrapperStyle,
     testID,
-  }: PropsWithChildren<Props>,
+  }: PropsWithChildren<ButtonProps>,
   ref
 ) {
   const parentScale = useContext(ScaleButtonContext);
@@ -108,41 +88,50 @@ const ScaleButton = forwardRef(function ScaleButton(
     onPress,
   });
 
-  const gestureHandler = useAnimatedGestureHandler<NativeViewGestureHandlerGestureEvent>({
-    onActive: () => {
-      runOnJS(handleStartPress)();
-      if (hasScaledDown.value === 0) {
-        scale.value = scaleTo;
-      }
-      hasScaledDown.value = 1;
-    },
-    onCancel: () => {
-      scale.value = 1;
-      hasScaledDown.value = 0;
-      runOnJS(handleCancel)();
-    },
-    onEnd: () => {
-      hasScaledDown.value = 0;
-      scale.value = 1;
-      runOnJS(handlePress)();
-    },
-    onFail: () => {
-      runOnJS(handleCancel)();
-    },
-  });
+  const pressGesture = useMemo(() => {
+    return Gesture.LongPress()
+      .minDuration(0)
+      .maxDistance(20)
+      .onTouchesDown(() => {
+        runOnJS(handleStartPress)();
+        if (hasScaledDown.value === 0) {
+          scale.value = scaleTo;
+        }
+        hasScaledDown.value = 1;
+      })
+      .onEnd(() => {
+        hasScaledDown.value = 0;
+        scale.value = 1;
+        runOnJS(handlePress)();
+      })
+      .onFinalize((_, success) => {
+        if (!success) {
+          scale.value = 1;
+          hasScaledDown.value = 0;
+          runOnJS(handleCancel)();
+        }
+      })
+      .onTouchesCancelled(() => {
+        scale.value = 1;
+        hasScaledDown.value = 0;
+        runOnJS(handleCancel)();
+      });
+  }, [handleCancel, handlePress, handleStartPress, hasScaledDown, scale, scaleTo]);
 
   return (
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     <View style={[sx.overflow, wrapperStyle]} testID={testID} ref={ref}>
       <View style={{ margin: -overflowMargin }}>
-        <AnimatedRawButton exclusive={exclusive} hitSlop={-overflowMargin} onGestureEvent={gestureHandler} rippleColor={transparentColor}>
-          <View style={sx.transparentBackground}>
-            <View style={{ padding: overflowMargin }}>
-              <Animated.View style={[sz, contentContainerStyle]}>{children}</Animated.View>
+        <GestureDetector gesture={pressGesture}>
+          <AnimatedRawButton exclusive={exclusive} hitSlop={-overflowMargin} rippleColor={transparentColor}>
+            <View style={sx.transparentBackground}>
+              <View style={{ padding: overflowMargin }}>
+                <Animated.View style={[sz, contentContainerStyle]}>{children}</Animated.View>
+              </View>
             </View>
-          </View>
-        </AnimatedRawButton>
+          </AnimatedRawButton>
+        </GestureDetector>
       </View>
     </View>
   );
@@ -166,7 +155,7 @@ const SimpleScaleButton = forwardRef(function SimpleScaleButton(
     wrapperStyle,
     testID,
     disallowInterruption,
-  }: Props,
+  }: ButtonProps,
   ref
 ) {
   const onNativePress = useCallback(
@@ -234,7 +223,7 @@ export default forwardRef(function ButtonPressAnimation(
     hapticType = HapticFeedbackTypes.selection,
     enableHapticFeedback = true,
     disallowInterruption = false,
-  }: Props,
+  }: ButtonProps,
   ref
 ) {
   const normalizedTransformOrigin = useMemo(() => normalizeTransformOrigin(transformOrigin), [transformOrigin]);
